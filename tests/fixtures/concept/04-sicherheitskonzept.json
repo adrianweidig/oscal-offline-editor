@@ -1,0 +1,310 @@
+{
+  "system-security-plan": {
+    "uuid": "70000000-0000-4000-8000-000000000013",
+    "metadata": {
+      "title": "Sicherheitskonzept – Musterverbund",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "last-modified": "2026-09-06T10:00:00Z",
+      "parties": [
+        {
+          "uuid": "70000000-0000-4000-8000-000000000014",
+          "type": "organization",
+          "name": "Fiktives Betriebsteam"
+        }
+      ],
+      "roles": [
+        {
+          "id": "isb",
+          "title": "Informationssicherheitsbeauftragte"
+        },
+        {
+          "id": "betrieb",
+          "title": "IT-Betrieb"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "betrieb",
+          "party-uuids": [
+            "70000000-0000-4000-8000-000000000014"
+          ]
+        }
+      ]
+    },
+    "import-profile": {
+      "href": "02-profil.json"
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "id": "70000000-0000-4000-8000-000000000015"
+        }
+      ],
+      "system-name": "Musterverbund Verwaltung",
+      "description": "Fiktiver Informationsverbund mit Verwaltung und IT-Betrieb. Ausschließlich Übungsdaten.",
+      "system-information": {
+        "information-types": [
+          {
+            "title": "Verarbeitete Informationen",
+            "description": "Fiktiver Informationsverbund mit Verwaltung und IT-Betrieb. Ausschließlich Übungsdaten."
+          }
+        ]
+      },
+      "status": {
+        "state": "other",
+        "remarks": "Betriebsstatus noch nicht dokumentiert."
+      },
+      "authorization-boundary": {
+        "description": "Fiktiver Informationsverbund mit Verwaltung und IT-Betrieb. Ausschließlich Übungsdaten."
+      }
+    },
+    "system-implementation": {
+      "components": [
+        {
+          "uuid": "70000000-0000-4000-8000-000000000016",
+          "type": "this-system",
+          "title": "Musterverbund Verwaltung",
+          "description": "Fiktiver Informationsverbund mit Verwaltung und IT-Betrieb. Ausschließlich Übungsdaten.",
+          "status": {
+            "state": "other",
+            "remarks": "Betriebsstatus noch nicht dokumentiert."
+          }
+        },
+        {
+          "uuid": "70000000-0000-4000-8000-000000000006",
+          "type": "service",
+          "title": "Administrationsdienst",
+          "description": "Wiederverwendbare Beschreibung der Administration.",
+          "status": {
+            "state": "other",
+            "remarks": "Betriebsstatus für diesen Verbund prüfen."
+          },
+          "links": [
+            {
+              "href": "03-komponenten.json#70000000-0000-4000-8000-000000000006",
+              "rel": "source"
+            }
+          ]
+        }
+      ],
+      "inventory-items": [
+        {
+          "uuid": "70000000-0000-4000-8000-000000000017",
+          "description": "Fiktiver Verwaltungsserver",
+          "props": [
+            {
+              "name": "asset-id",
+              "value": "MV-01"
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": "70000000-0000-4000-8000-000000000006"
+            }
+          ]
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": "Fiktiver Informationsverbund mit Verwaltung und IT-Betrieb. Ausschließlich Übungsdaten.",
+      "implemented-requirements": [
+        {
+          "uuid": "70000000-0000-4000-8000-000000000018",
+          "control-id": "ORG-1",
+          "props": [
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "assessment-status",
+              "value": "fulfilled"
+            },
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "assessment-reason",
+              "value": "Verantwortung durch Freigabe belegt."
+            },
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "responsible-team",
+              "value": "ISB"
+            }
+          ],
+          "by-components": [
+            {
+              "uuid": "70000000-0000-4000-8000-000000000019",
+              "component-uuid": "70000000-0000-4000-8000-000000000006",
+              "description": "Das Administrations-Team setzt ORG-1 nach der Betriebsanweisung um.",
+              "props": [
+                {
+                  "name": "assessment-status",
+                  "ns": "urn:oscal-editor:organization:v1",
+                  "value": "not-assessed"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "href": "#70000000-0000-4000-8000-000000000020",
+              "rel": "evidence"
+            }
+          ]
+        },
+        {
+          "uuid": "70000000-0000-4000-8000-000000000021",
+          "control-id": "ORG-2",
+          "props": [
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "assessment-status",
+              "value": "partial"
+            },
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "assessment-reason",
+              "value": "Ein System steht zur Prüfung aus."
+            },
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "responsible-team",
+              "value": "ISB"
+            }
+          ],
+          "by-components": [
+            {
+              "uuid": "70000000-0000-4000-8000-000000000022",
+              "component-uuid": "70000000-0000-4000-8000-000000000006",
+              "description": "Das Administrations-Team setzt ORG-2 nach der Betriebsanweisung um.",
+              "props": [
+                {
+                  "name": "assessment-status",
+                  "ns": "urn:oscal-editor:organization:v1",
+                  "value": "not-assessed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "70000000-0000-4000-8000-000000000023",
+          "control-id": "ORG-3",
+          "props": [
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "assessment-status",
+              "value": "not-fulfilled"
+            },
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "assessment-reason",
+              "value": "Wiederherstellung wurde noch nicht geübt."
+            },
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "responsible-team",
+              "value": "IT-Betrieb"
+            }
+          ],
+          "by-components": [
+            {
+              "uuid": "70000000-0000-4000-8000-000000000024",
+              "component-uuid": "70000000-0000-4000-8000-000000000006",
+              "description": "Das Administrations-Team setzt ORG-3 nach der Betriebsanweisung um.",
+              "props": [
+                {
+                  "name": "assessment-status",
+                  "ns": "urn:oscal-editor:organization:v1",
+                  "value": "not-assessed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "70000000-0000-4000-8000-000000000025",
+          "control-id": "ORG-4",
+          "props": [
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "assessment-status",
+              "value": "not-assessed"
+            },
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "responsible-team",
+              "value": "IT-Betrieb"
+            }
+          ],
+          "by-components": [
+            {
+              "uuid": "70000000-0000-4000-8000-000000000026",
+              "component-uuid": "70000000-0000-4000-8000-000000000006",
+              "description": "Das Administrations-Team setzt ORG-4 nach der Betriebsanweisung um.",
+              "props": [
+                {
+                  "name": "assessment-status",
+                  "ns": "urn:oscal-editor:organization:v1",
+                  "value": "not-assessed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "70000000-0000-4000-8000-000000000027",
+          "control-id": "ORG-5",
+          "props": [
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "assessment-status",
+              "value": "not-applicable"
+            },
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "assessment-reason",
+              "value": "Keine externen Dienste im Geltungsbereich."
+            },
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "responsible-team",
+              "value": "IT-Betrieb"
+            }
+          ],
+          "by-components": [
+            {
+              "uuid": "70000000-0000-4000-8000-000000000028",
+              "component-uuid": "70000000-0000-4000-8000-000000000006",
+              "description": "Das Administrations-Team setzt ORG-5 nach der Betriebsanweisung um.",
+              "props": [
+                {
+                  "name": "assessment-status",
+                  "ns": "urn:oscal-editor:organization:v1",
+                  "value": "not-assessed"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "70000000-0000-4000-8000-000000000020",
+          "title": "Betriebsnachweis – Übung",
+          "description": "Fiktive Freigabe und Protokoll zur jährlichen Prüfung.",
+          "props": [
+            {
+              "ns": "urn:oscal-editor:organization:v1",
+              "name": "document-version",
+              "value": "1.0"
+            }
+          ],
+          "citation": {
+            "text": "DMS / Musterverbund / Prüfung / 2026-09-06"
+          }
+        }
+      ]
+    }
+  }
+}

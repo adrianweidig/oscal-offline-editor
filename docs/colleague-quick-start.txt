@@ -1,0 +1,73 @@
+OSCAL EDITOR – IN WENIGEN MINUTEN AUSPROBIEREN
+
+1. STARTEN
+Klicken Sie die heruntergeladene ZIP-Datei mit der rechten Maustaste an.
+Wählen Sie „Alle extrahieren“ und danach „Extrahieren“.
+Öffnen Sie den entpackten Ordner.
+Klicken Sie „OSCAL-Editor.html“ doppelt an. Der Editor öffnet sich im Browser.
+Eine Installation oder Internetverbindung ist nicht erforderlich.
+
+2. BEISPIELE LADEN
+Klicken Sie im Editor auf „Dateien öffnen“.
+Öffnen Sie im entpackten Ordner „Beispiele“, dann „1-Erster-Test“.
+Wählen Sie dort „Testdaten.zip“ aus. Diese innere ZIP muss nicht entpackt werden.
+Sie enthält alle acht zusammengehörigen OSCAL-Dokumente und einen Übungsnachweis.
+
+3. EINE ANFORDERUNG BEWERTEN
+Klicken Sie auf „Anforderungen“ und auf eine Anforderungskennung.
+Rechts sehen Sie den Text, den bisherigen Stand und die Umsetzung.
+Erlauben Sie die Bearbeitung über den Schreibschutz oben am Dokument.
+Wählen Sie zum Beispiel „Teilweise erfüllt“ und schreiben Sie eine Begründung.
+Klicken Sie auf „Änderungen übernehmen“.
+Zum Weiterarbeiten schließen Sie das seitliche Formular mit „Schließen“.
+
+4. DEN ÜBERBLICK AUSPROBIEREN
+Unter „Anforderungen“ wechseln Sie zwischen „Tabelle“, „Graph“ und „Auswertung“.
+Klicken Sie in der Auswertung auf einen farbigen Abschnitt.
+Die Tabelle zeigt dann genau die zugehörigen Anforderungen.
+Mit „Filter zurücksetzen“ sehen Sie wieder alle.
+Unter „Umsetzung“, „Prüfungen“, „Risiken & Maßnahmen“ und „Nachweise“
+lassen sich die anderen Bestandteile direkt ansehen und bearbeiten.
+Hell oder Dunkel wählen Sie oben bei „Darstellung“.
+
+5. ERGEBNIS SICHERN ODER WEITERGEBEN
+„Änderungen übernehmen“ übernimmt Eingaben zunächst nur in das geöffnete Programm.
+Klicken Sie vor dem Schließen auf „Dateipaket exportieren“ und laden Sie das ZIP herunter.
+Prüfen Sie in der Vorschau, welche Dateien und Anlagen enthalten sind.
+Eventuelle Hinweise lesen und die gewünschte Ausgabe ausdrücklich bestätigen.
+Das heruntergeladene ZIP können Sie später über „Dateien öffnen“ erneut laden.
+Für eine lesbare Übersicht wählen Sie „Bericht erstellen“.
+Die HTML-Berichtsdatei lässt sich per Doppelklick öffnen und über Drucken
+als PDF speichern. Der Editor druckt nichts automatisch.
+Ablage und Versionierung übernehmen Sie wie gewohnt über Ihren Dateiordner
+oder Ihr Dokumentenmanagement. Beim Schließen werden keine Daten automatisch gespeichert.
+
+6. EINEN GRÖSSEREN VERBUND TESTEN
+Sichern Sie zuerst eigene Änderungen. Schließen und öffnen Sie den Editor erneut.
+Laden Sie „Beispiele → 2-Grosser-Verbund → Testdaten.zip“.
+Hier gibt es 1.000 Anforderungen, 36 zusätzliche Systeme und alle fünf Zustände.
+Mehrere Systeme setzen einzelne Anforderungen um; jede Anforderung zählt nur einmal.
+
+WAS IN DEN BEISPIELEN STECKT
+Katalog: die unveränderten Referenzanforderungen des BSI.
+Profil: die für das Beispiel ausgewählten Anforderungen und ergänzten Übungsprüfziele.
+Komponentendefinition: eine wiederverwendbare Beschreibung einer Umsetzung.
+Sicherheitskonzept (SSP): der konkrete Verbund mit seiner eigenen Gesamtbewertung.
+Prüfplan: was geprüft werden soll.
+Prüfergebnisse: was festgestellt wurde.
+Maßnahmenplan: was wegen offener Risiken noch zu tun ist.
+Mapping: Beziehungen zwischen Anforderungen; keine Erfüllungsbewertung.
+
+Alle Organisationsdaten, Bewertungen, Prüfungen und Nachweise sind frei erfunden.
+Die Beispiele sind keine BSI-Freigabe und keine fachliche Musterbewertung.
+Das erste Beispiel verwendet fünf echte Grundschutz++-Anforderungen.
+Der vollständige Grundschutz++-Katalog und die Originaldateien liegen zusätzlich bei.
+Ein vollständiger klassischer Grundschutz-2023-Katalog ist nicht enthalten:
+Die dafür benötigten historischen OSCAL-Dateien lagen im geprüften BSI-Repository
+nicht vollständig vor. Es wurden keine Anforderungstexte erfunden.
+
+Quellen zum Weiterlesen (Internet nur beim bewussten Öffnen der Links):
+https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek
+https://pages.nist.gov/OSCAL/learn/concepts/layer/overview/
+Die BSI-Originaldaten stehen unter CC BY-SA 4.0; Herkunft und Lizenz liegen
+im Ordner „Hinweise“. Die Programm- und Drittanbieterhinweise liegen dort ebenfalls.

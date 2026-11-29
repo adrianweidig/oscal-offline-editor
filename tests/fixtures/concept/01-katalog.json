@@ -1,0 +1,115 @@
+{
+  "catalog": {
+    "uuid": "70000000-0000-4000-8000-000000000001",
+    "metadata": {
+      "title": "Übungskatalog – fiktive Anforderungen",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "last-modified": "2026-09-06T10:00:00Z",
+      "remarks": "Vollständig fiktive Organisation und Testdaten. Keine amtliche Bewertung."
+    },
+    "groups": [
+      {
+        "id": "organisation",
+        "title": "Organisation",
+        "controls": [
+          {
+            "id": "ORG-1",
+            "title": "Verantwortung festlegen",
+            "parts": [
+              {
+                "id": "org-1_smt",
+                "name": "statement",
+                "prose": "Die zuständige Person dokumentiert und prüft die Anforderung."
+              },
+              {
+                "id": "org-1_obj",
+                "name": "assessment-objective",
+                "prose": "Feststellen, ob die Umsetzung nachvollziehbar dokumentiert ist."
+              }
+            ]
+          },
+          {
+            "id": "ORG-2",
+            "title": "Berechtigungen prüfen",
+            "parts": [
+              {
+                "id": "org-2_smt",
+                "name": "statement",
+                "prose": "Die zuständige Person dokumentiert und prüft die Anforderung. Wiederholung: {{ insert: param, pruefintervall }}."
+              },
+              {
+                "id": "org-2_obj",
+                "name": "assessment-objective",
+                "prose": "Feststellen, ob die Umsetzung nachvollziehbar dokumentiert ist."
+              }
+            ],
+            "params": [
+              {
+                "id": "pruefintervall",
+                "label": "Prüfintervall",
+                "values": [
+                  "jährlich"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "betrieb",
+        "title": "Betrieb",
+        "controls": [
+          {
+            "id": "ORG-3",
+            "title": "Wiederherstellung üben",
+            "parts": [
+              {
+                "id": "org-3_smt",
+                "name": "statement",
+                "prose": "Die zuständige Person dokumentiert und prüft die Anforderung."
+              },
+              {
+                "id": "org-3_obj",
+                "name": "assessment-objective",
+                "prose": "Feststellen, ob die Umsetzung nachvollziehbar dokumentiert ist."
+              }
+            ]
+          },
+          {
+            "id": "ORG-4",
+            "title": "Netzsegmentierung prüfen",
+            "parts": [
+              {
+                "id": "org-4_smt",
+                "name": "statement",
+                "prose": "Die zuständige Person dokumentiert und prüft die Anforderung."
+              },
+              {
+                "id": "org-4_obj",
+                "name": "assessment-objective",
+                "prose": "Feststellen, ob die Umsetzung nachvollziehbar dokumentiert ist."
+              }
+            ]
+          },
+          {
+            "id": "ORG-5",
+            "title": "Externe Dienste steuern",
+            "parts": [
+              {
+                "id": "org-5_smt",
+                "name": "statement",
+                "prose": "Die zuständige Person dokumentiert und prüft die Anforderung."
+              },
+              {
+                "id": "org-5_obj",
+                "name": "assessment-objective",
+                "prose": "Feststellen, ob die Umsetzung nachvollziehbar dokumentiert ist."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

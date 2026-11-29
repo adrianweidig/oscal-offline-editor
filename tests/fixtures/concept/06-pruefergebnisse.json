@@ -1,0 +1,99 @@
+{
+  "assessment-results": {
+    "uuid": "70000000-0000-4000-8000-000000000032",
+    "metadata": {
+      "title": "Prüfergebnisse – Musterverbund",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "last-modified": "2026-09-06T10:00:00Z",
+      "parties": [
+        {
+          "uuid": "70000000-0000-4000-8000-000000000033",
+          "type": "organization",
+          "name": "Fiktiver Musterverbund"
+        }
+      ]
+    },
+    "import-ap": {
+      "href": "05-pruefplan.json"
+    },
+    "results": [
+      {
+        "uuid": "70000000-0000-4000-8000-000000000034",
+        "title": "Musterverbund Verwaltung",
+        "description": "Fiktiver Informationsverbund mit Verwaltung und IT-Betrieb. Ausschließlich Übungsdaten.",
+        "start": "2026-09-06T10:00:00Z",
+        "reviewed-controls": {
+          "control-selections": [
+            {
+              "include-all": {}
+            }
+          ]
+        },
+        "observations": [
+          {
+            "uuid": "70000000-0000-4000-8000-000000000035",
+            "title": "Dokumentationsprüfung",
+            "description": "Fiktive Sichtung der Freigabe.",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-09-06T10:00:00Z",
+            "relevant-evidence": [
+              {
+                "href": "04-sicherheitskonzept.json#70000000-0000-4000-8000-000000000020",
+                "description": "Freigabevermerk im Übungsnachweis."
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "uuid": "70000000-0000-4000-8000-000000000036",
+            "title": "Verantwortung ist belegt",
+            "description": "Die formale Freigabe ist dokumentiert.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "org-1_obj",
+              "status": {
+                "state": "satisfied"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "70000000-0000-4000-8000-000000000035"
+              }
+            ]
+          },
+          {
+            "uuid": "70000000-0000-4000-8000-000000000037",
+            "title": "Rücksicherung ungeprüft",
+            "description": "Ein Wiederherstellungstest fehlt.",
+            "target": {
+              "type": "statement-id",
+              "target-id": "org-3_smt",
+              "status": {
+                "state": "not-satisfied"
+              }
+            },
+            "related-risks": [
+              {
+                "risk-uuid": "70000000-0000-4000-8000-000000000038"
+              }
+            ]
+          }
+        ],
+        "risks": [
+          {
+            "uuid": "70000000-0000-4000-8000-000000000038",
+            "title": "Wiederherstellung nicht nachgewiesen",
+            "description": "Rücksicherung wurde nicht getestet.",
+            "statement": "Im Störungsfall könnte die Wiederherstellung scheitern.",
+            "status": "open",
+            "deadline": "2026-12-31T23:59:59Z"
+          }
+        ]
+      }
+    ]
+  }
+}

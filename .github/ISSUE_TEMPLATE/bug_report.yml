@@ -1,0 +1,14 @@
+name: Fehler melden
+description: Reproduzierbares Problem mit synthetischen Daten beschreiben.
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Verhalten und Reproduktion
+      description: Erwartung, tatsächliches Ergebnis, Produktversion, Browser und Schritte. Keine vertraulichen Dateien.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Prüfungen und synthetisches Beispiel

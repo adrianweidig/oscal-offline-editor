@@ -1,0 +1,13 @@
+name: Verbesserung vorschlagen
+description: Fachlichen Bedarf innerhalb der Offline-Grenzen erläutern.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Fachlicher Bedarf und gewünschtes Ergebnis
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Betroffene Modelle und Sicherheitsgrenzen

@@ -1,0 +1,58 @@
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { zipSync } from 'fflate';
+import { sha256, readJson, writeJson, sourceFiles, git } from './common.mjs';
+import { inventory } from './sbom.mjs';
+
+const startedAt=new Date().toISOString();
+execFileSync(process.execPath,['scripts/build.mjs'],{stdio:'inherit',windowsHide:true});
+const pkg=await readJson('package.json');
+let commit=null,epoch;
+try { commit=git(['rev-parse','HEAD']);epoch=Number(git(['show','-s','--format=%ct','HEAD'])); } catch { epoch=0; }
+epoch=Number(process.env.SOURCE_DATE_EPOCH ?? epoch);
+if(!Number.isFinite(epoch)||epoch<0)throw new Error('SOURCE_DATE_EPOCH muss ein positiver Unix-Zeitpunkt sein.');
+const timestamp=new Date(epoch*1000).toISOString();
+const materials=await sourceFiles();
+const sourceDigest=sha256(JSON.stringify(materials));
+const version={product:'OSCAL Editor',version:pkg.version,sourceCommit:commit,sourceTreeSha256:sourceDigest,sourceDirty:git(['status','--porcelain']).length>0,sourceDateEpoch:epoch,reproducibleTimestamp:timestamp,buildCommand:'npm ci --ignore-scripts && npm run release',node:process.version};
+const inventoryResult=await inventory(timestamp);
+await writeJson('dist/version.json',version);
+await fs.copyFile('LICENSE','dist/LICENSE');
+await fs.copyFile('THIRD_PARTY_NOTICES.md','dist/THIRD_PARTY_NOTICES.md');
+await fs.copyFile('docs/quick-start.md','dist/START.md');
+await fs.copyFile('docs/quick-start.en.md','dist/QUICK-START.en.md');
+await fs.copyFile('SECURITY.md','dist/SECURITY.md');
+await fs.copyFile('docs/privacy.md','dist/PRIVACY.md');
+await fs.copyFile('docs/oscal-support.md','dist/OSCAL-SUPPORT.md');
+await fs.copyFile('docs/known-limitations.md','dist/KNOWN-LIMITATIONS.md');
+await fs.copyFile('docs/concept-workflow.md','dist/CONCEPT-WORKFLOW.md');
+await fs.mkdir('dist/examples',{recursive:true});
+await fs.copyFile('tests/fixtures/catalog.json','dist/examples/synthetic-catalog.json');
+await fs.mkdir('dist/examples/concept',{recursive:true});
+const conceptExamples=(await fs.readdir('tests/fixtures/concept')).filter(name=>name.endsWith('.json')).sort();
+for(const name of conceptExamples)await fs.copyFile('tests/fixtures/concept/'+name,'dist/examples/concept/'+name);
+// Only the allowlisted payload is packaged: stale scratch files never enter a release.
+const allowed=['index.html','SBOM.cdx.json','toolchain-inventory.json','version.json','LICENSE','THIRD_PARTY_NOTICES.md','START.md','QUICK-START.en.md','SECURITY.md','PRIVACY.md','OSCAL-SUPPORT.md','KNOWN-LIMITATIONS.md','CONCEPT-WORKFLOW.md','examples/synthetic-catalog.json',...conceptExamples.map(name=>'examples/concept/'+name),...inventoryResult.licenses].sort();
+const sums=[];
+for(const file of allowed)sums.push(`${sha256(await fs.readFile(`dist/${file}`))}  ${file}`);
+await fs.writeFile('dist/SHA256SUMS',sums.join('\n')+'\n');
+const subjects=allowed.map((p,i)=>({name:p,digest:{sha256:sums[i].slice(0,64)}}));
+const provenance={_type:'https://in-toto.io/Statement/v1',subject:subjects,predicateType:'https://slsa.dev/provenance/v1',predicate:{buildDefinition:{buildType:'urn:oscal-editor:local-static-build:v1',externalParameters:{command:version.buildCommand,sourceCommit:commit,sourceDateEpoch:epoch},internalParameters:{sourceTreeSha256:sourceDigest,sourceDirty:version.sourceDirty},resolvedDependencies:materials.map(m=>({uri:`source:${m.path}`,digest:{sha256:m.sha256}}))},runDetails:{builder:{id:'urn:oscal-editor:local-untrusted-builder'},metadata:{invocationId:`urn:sha256:${sourceDigest}`},byproducts:[{name:'toolchain-inventory',uri:'toolchain-inventory.json',digest:{sha256:sha256(await fs.readFile('dist/toolchain-inventory.json'))}}]}}};
+const limits=['Unsigned self-reported local build; no SLSA level claim','Actual wall-clock build timestamps are in release/build-run.json; reproducible source epoch is recorded in build parameters'];
+await writeJson('dist/provenance.json',provenance);
+const zipFiles=Object.create(null),root=`oscal-editor-${pkg.version}/`;
+// ZIP stores local calendar fields, so use UTC for the archive timestamps.
+process.env.TZ='UTC';
+const zipDate=new Date(Math.max(Date.UTC(1980,0,1),epoch*1000));
+for(const file of [...allowed,'SHA256SUMS','provenance.json'].sort())zipFiles[root+file]=[new Uint8Array(await fs.readFile(`dist/${file}`)),{mtime:zipDate,level:9,os:0}];
+await fs.mkdir('release',{recursive:true});
+const filename=`oscal-editor-${pkg.version}-${commit?.slice(0,12) ?? 'working-tree'}.zip`;
+await fs.writeFile(`release/${filename}`,zipSync(zipFiles));
+await fs.copyFile('dist/SBOM.cdx.json','release/SBOM.cdx.json');
+await fs.copyFile('dist/provenance.json','release/provenance.json');
+await fs.copyFile('dist/toolchain-inventory.json','release/toolchain-inventory.json');
+await fs.writeFile('release/SHA256SUMS',(await Promise.all([filename,'SBOM.cdx.json','provenance.json','toolchain-inventory.json'].map(async p=>`${sha256(await fs.readFile(`release/${p}`))}  ${p}`))).join('\n')+'\n');
+await writeJson('release/build-run.json',{startedAt,finishedAt:new Date().toISOString(),environment:`${os.platform()} ${os.release()} ${os.arch()}`,identity:'Local build context; no authenticated signing identity',node:process.version,commit,sourceDigest,artifact:filename,sha256:sha256(await fs.readFile(`release/${filename}`)),limitations:limits});
+await fs.writeFile('release/CONTEXT-SHA256SUMS',`${sha256(await fs.readFile('release/build-run.json'))}  build-run.json\n`);
+console.log(`Release: release/${filename}`);

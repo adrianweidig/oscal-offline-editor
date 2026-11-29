@@ -1,0 +1,44 @@
+{
+  "name": "oscal-editor",
+  "version": "0.4.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Adrian Weidig",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adrianweidig/oscal-offline-editor.git"
+  },
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "packageManager": "npm@11.14.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/unit/*.test.mjs tests/security/*.test.mjs tests/integration/*.test.mjs",
+    "test:ui": "playwright test",
+    "check": "npm run typecheck && npm test && npm run scan && npm run check:docs",
+    "check:docs": "node scripts/docs-check.mjs",
+    "scan": "node scripts/scan.mjs",
+    "release": "node scripts/release.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "test:repro": "node scripts/repro.mjs",
+    "test:real": "node scripts/real-file.mjs",
+    "benchmark": "node scripts/benchmark.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "jsonc-parser": "3.3.1",
+    "lossless-json": "4.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0",
+    "acorn": "8.18.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "ajv-formats-draft2019": "1.6.1",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "yaml": "2.9.1"
+  }
+}

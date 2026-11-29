@@ -1,0 +1,9 @@
+name: Dokumentation verbessern
+description: Fehlende oder unklare Anleitung melden.
+body:
+  - type: textarea
+    id: correction
+    attributes:
+      label: Datei, Unklarheit und Änderungsvorschlag
+    validations:
+      required: true

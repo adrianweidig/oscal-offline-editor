@@ -1,0 +1,56 @@
+{
+  "mapping-collection": {
+    "uuid": "70000000-0000-4000-8000-000000000044",
+    "metadata": {
+      "title": "Übungszuordnung innerhalb des Katalogs",
+      "last-modified": "2026-09-06T10:00:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "parties": [
+        {
+          "uuid": "70000000-0000-4000-8000-000000000045",
+          "type": "organization",
+          "name": "Fiktiver Musterverbund"
+        }
+      ]
+    },
+    "provenance": {
+      "method": "human",
+      "matching-rationale": "semantic",
+      "status": "draft",
+      "mapping-description": "Fiktive Zuordnung für Übungszwecke."
+    },
+    "mappings": [
+      {
+        "uuid": "70000000-0000-4000-8000-000000000046",
+        "source-resource": {
+          "type": "catalog",
+          "href": "01-katalog.json"
+        },
+        "target-resource": {
+          "type": "catalog",
+          "href": "01-katalog.json"
+        },
+        "maps": [
+          {
+            "uuid": "70000000-0000-4000-8000-000000000047",
+            "relationship": "intersects-with",
+            "sources": [
+              {
+                "type": "control",
+                "id-ref": "ORG-1"
+              }
+            ],
+            "targets": [
+              {
+                "type": "control",
+                "id-ref": "ORG-2"
+              }
+            ],
+            "remarks": "Verantwortung und Berechtigungsprüfung teilen Zuständigkeiten; sie sind nicht gleichwertig."
+          }
+        ]
+      }
+    ]
+  }
+}

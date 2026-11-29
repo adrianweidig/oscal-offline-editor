@@ -1,0 +1,95 @@
+{
+  "component-definition": {
+    "uuid": "70000000-0000-4000-8000-000000000004",
+    "metadata": {
+      "title": "Umsetzungsvorlage – Administration",
+      "last-modified": "2026-09-06T10:00:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "parties": [
+        {
+          "uuid": "70000000-0000-4000-8000-000000000005",
+          "type": "organization",
+          "name": "Fiktiver Musterverbund"
+        }
+      ]
+    },
+    "components": [
+      {
+        "uuid": "70000000-0000-4000-8000-000000000006",
+        "type": "service",
+        "title": "Administrationsdienst",
+        "description": "Wiederverwendbare Beschreibung der Administration.",
+        "control-implementations": [
+          {
+            "uuid": "70000000-0000-4000-8000-000000000007",
+            "source": "01-katalog.json",
+            "description": "Anwendung des Katalogs Übungskatalog – fiktive Anforderungen auf Administrationsdienst.",
+            "implemented-requirements": [
+              {
+                "uuid": "70000000-0000-4000-8000-000000000008",
+                "control-id": "ORG-1",
+                "description": "Das Administrations-Team setzt ORG-1 nach der Betriebsanweisung um.",
+                "props": [
+                  {
+                    "name": "assessment-status",
+                    "ns": "urn:oscal-editor:organization:v1",
+                    "value": "not-assessed"
+                  }
+                ]
+              },
+              {
+                "uuid": "70000000-0000-4000-8000-000000000009",
+                "control-id": "ORG-2",
+                "description": "Das Administrations-Team setzt ORG-2 nach der Betriebsanweisung um.",
+                "props": [
+                  {
+                    "name": "assessment-status",
+                    "ns": "urn:oscal-editor:organization:v1",
+                    "value": "not-assessed"
+                  }
+                ]
+              },
+              {
+                "uuid": "70000000-0000-4000-8000-000000000010",
+                "control-id": "ORG-3",
+                "description": "Das Administrations-Team setzt ORG-3 nach der Betriebsanweisung um.",
+                "props": [
+                  {
+                    "name": "assessment-status",
+                    "ns": "urn:oscal-editor:organization:v1",
+                    "value": "not-assessed"
+                  }
+                ]
+              },
+              {
+                "uuid": "70000000-0000-4000-8000-000000000011",
+                "control-id": "ORG-4",
+                "description": "Das Administrations-Team setzt ORG-4 nach der Betriebsanweisung um.",
+                "props": [
+                  {
+                    "name": "assessment-status",
+                    "ns": "urn:oscal-editor:organization:v1",
+                    "value": "not-assessed"
+                  }
+                ]
+              },
+              {
+                "uuid": "70000000-0000-4000-8000-000000000012",
+                "control-id": "ORG-5",
+                "description": "Das Administrations-Team setzt ORG-5 nach der Betriebsanweisung um.",
+                "props": [
+                  {
+                    "name": "assessment-status",
+                    "ns": "urn:oscal-editor:organization:v1",
+                    "value": "not-assessed"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

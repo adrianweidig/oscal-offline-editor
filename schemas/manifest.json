@@ -1,0 +1,189 @@
+{
+  "checked": "2026-09-04",
+  "schemas": [
+    {
+      "version": "1.1.3",
+      "model": "catalog",
+      "path": "schemas/1.1.3/oscal_catalog_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_catalog_schema.json",
+      "sha256": "5e120afbd14c480a9498ab6388857ef32b3b880e458525e966ff7c7f59333d90",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.1.3",
+      "model": "profile",
+      "path": "schemas/1.1.3/oscal_profile_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_profile_schema.json",
+      "sha256": "d14c99b4bc48cb1ef370cd27a78c23e04bab847e737e11f478b37714db30851b",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.1.3",
+      "model": "component-definition",
+      "path": "schemas/1.1.3/oscal_component_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_component_schema.json",
+      "sha256": "9bde069f8f65ec82ea626348cc40ae5d42b0f74c1a2a8b9289a1604bf521a15c",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.1.3",
+      "model": "system-security-plan",
+      "path": "schemas/1.1.3/oscal_ssp_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_ssp_schema.json",
+      "sha256": "da5f452b9e7bdf85246b79ed32475cd419321eb600e6928439ae67aef5a63e53",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.1.3",
+      "model": "assessment-plan",
+      "path": "schemas/1.1.3/oscal_assessment-plan_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_assessment-plan_schema.json",
+      "sha256": "0850be91252390dde740a98fd2f0fc504cd0ba66fe8940c2b6242b7aa2fb36eb",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.1.3",
+      "model": "assessment-results",
+      "path": "schemas/1.1.3/oscal_assessment-results_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_assessment-results_schema.json",
+      "sha256": "d9e34757f0c12aff61f52b821f0b8f83ba0ba75b3a149a202b08ba82f82bc4c3",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.1.3",
+      "model": "plan-of-action-and-milestones",
+      "path": "schemas/1.1.3/oscal_poam_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.1.3/oscal_poam_schema.json",
+      "sha256": "e404043fef9cc6108c0e895932f513043d54f28457b4eb02e74dc0cff1215e16",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.2.3",
+      "model": "catalog",
+      "path": "schemas/1.2.3/oscal_catalog_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.2.3/oscal_catalog_schema.json",
+      "sha256": "ab95836e9e8dfeb6fde80007f6cc76fa3192f595d427c751a3f3923c3f474fc2",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.2.3",
+      "model": "profile",
+      "path": "schemas/1.2.3/oscal_profile_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.2.3/oscal_profile_schema.json",
+      "sha256": "7c5ff5a92683b6a80ce6a3474dea04e0ea8680a4ecb60702ffa08ebfc677e6cb",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.2.3",
+      "model": "component-definition",
+      "path": "schemas/1.2.3/oscal_component_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.2.3/oscal_component_schema.json",
+      "sha256": "95e76881151ececd5cb1a93ff0f70ad74b8cc1aa58771626ac8b262bf2c8e001",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.2.3",
+      "model": "system-security-plan",
+      "path": "schemas/1.2.3/oscal_ssp_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.2.3/oscal_ssp_schema.json",
+      "sha256": "99b1bee2df5604a7d4f1faeab43148e0bd4c4a1f513cd0d2d0c7896aa216a1e7",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.2.3",
+      "model": "assessment-plan",
+      "path": "schemas/1.2.3/oscal_assessment-plan_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.2.3/oscal_assessment-plan_schema.json",
+      "sha256": "ea687b9d0ab1d84c9cb11ee0a5e22b17956fe892ee93f5acca937bef81d23ea2",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.2.3",
+      "model": "assessment-results",
+      "path": "schemas/1.2.3/oscal_assessment-results_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.2.3/oscal_assessment-results_schema.json",
+      "sha256": "4034e2032332dbf597e59e0646ec16c2c31df992962490371e91f47b219ff42c",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.2.3",
+      "model": "plan-of-action-and-milestones",
+      "path": "schemas/1.2.3/oscal_poam_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.2.3/oscal_poam_schema.json",
+      "sha256": "f4fd94487408a9589954b5b92d88965c984d4f79b85365cc574b860898759437",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.2.3",
+      "model": "mapping-collection",
+      "path": "schemas/1.2.3/oscal_mapping_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.2.3/oscal_mapping_schema.json",
+      "sha256": "ed28b68c8e56cc7d39f0c6076a5d7da3e8100fbe25abf5bb731120bd34f8817e",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.1.2",
+      "model": "component-definition",
+      "path": "schemas/1.1.2/oscal_component_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.1.2/oscal_component_schema.json",
+      "sha256": "7b74710940ad39b6b63d4ddccbadf2c7d2e9bf11b07808d41d2aa27a4616e5ce",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.2.1",
+      "model": "mapping-collection",
+      "path": "schemas/1.2.1/oscal_mapping_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.2.1/oscal_mapping_schema.json",
+      "sha256": "5b8f6f9b8117bb42ad8466d11d1695f0be9cc31350c2a3aea770614d96d70d3f",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.2.2",
+      "model": "mapping-collection",
+      "path": "schemas/1.2.2/oscal_mapping_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.2.2/oscal_mapping_schema.json",
+      "sha256": "45b4f909f72e17fbe8476e2a7f3d9f64ec42dc26ab2fe2d56c6b44fc57346022",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    },
+    {
+      "version": "1.2.2",
+      "model": "component-definition",
+      "path": "schemas/1.2.2/oscal_component_schema.json",
+      "url": "https://github.com/usnistgov/OSCAL/releases/download/v1.2.2/oscal_component_schema.json",
+      "sha256": "3b6e0765c44037c4d1bfb2cdb972713917d3eca73e566c0e6c6881a565638830",
+      "dialect": "http://json-schema.org/draft-07/schema#"
+    }
+  ],
+  "licenses": [
+    {
+      "version": "1.1.3",
+      "path": "licenses/NIST-OSCAL-1.1.3.md",
+      "url": "https://raw.githubusercontent.com/usnistgov/OSCAL/v1.1.3/LICENSE.md",
+      "sha256": "63407ac41abc46911bc9759fc0c19fd0ba7f66c59bb6746e51d85e2f2f3244b1"
+    },
+    {
+      "version": "1.2.3",
+      "path": "licenses/NIST-OSCAL-1.2.3.md",
+      "url": "https://raw.githubusercontent.com/usnistgov/OSCAL/v1.2.3/LICENSE.md",
+      "sha256": "63407ac41abc46911bc9759fc0c19fd0ba7f66c59bb6746e51d85e2f2f3244b1"
+    },
+    {
+      "version": "1.1.2",
+      "path": "licenses/NIST-OSCAL-1.1.2.md",
+      "url": "https://raw.githubusercontent.com/usnistgov/OSCAL/v1.1.2/LICENSE.md",
+      "sha256": "63407ac41abc46911bc9759fc0c19fd0ba7f66c59bb6746e51d85e2f2f3244b1"
+    },
+    {
+      "version": "1.2.1",
+      "path": "licenses/NIST-OSCAL-1.2.1.md",
+      "url": "https://raw.githubusercontent.com/usnistgov/OSCAL/v1.2.1/LICENSE.md",
+      "sha256": "63407ac41abc46911bc9759fc0c19fd0ba7f66c59bb6746e51d85e2f2f3244b1"
+    },
+    {
+      "version": "1.2.2",
+      "path": "licenses/NIST-OSCAL-1.2.2.md",
+      "url": "https://raw.githubusercontent.com/usnistgov/OSCAL/v1.2.2/LICENSE.md",
+      "sha256": "63407ac41abc46911bc9759fc0c19fd0ba7f66c59bb6746e51d85e2f2f3244b1"
+    }
+  ]
+}

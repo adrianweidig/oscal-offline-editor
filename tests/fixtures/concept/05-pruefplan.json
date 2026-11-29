@@ -1,0 +1,36 @@
+{
+  "assessment-plan": {
+    "uuid": "70000000-0000-4000-8000-000000000029",
+    "metadata": {
+      "title": "Prüfplan – Musterverbund",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "last-modified": "2026-09-06T10:00:00Z",
+      "parties": [
+        {
+          "uuid": "70000000-0000-4000-8000-000000000030",
+          "type": "organization",
+          "name": "Fiktiver Musterverbund"
+        }
+      ]
+    },
+    "import-ssp": {
+      "href": "04-sicherheitskonzept.json"
+    },
+    "reviewed-controls": {
+      "control-selections": [
+        {
+          "include-all": {}
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "uuid": "70000000-0000-4000-8000-000000000031",
+        "type": "action",
+        "title": "Musterverbund Verwaltung",
+        "description": "Fiktiver Informationsverbund mit Verwaltung und IT-Betrieb. Ausschließlich Übungsdaten."
+      }
+    ]
+  }
+}

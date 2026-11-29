@@ -1,0 +1,15 @@
+flowchart LR
+    Input[Unvertrauenswürdige JSON-Dateien] --> Select[Explizite File-API-Auswahl]
+    Select --> Parser[UTF-8 / Grenzen / Parser / Schlüsselprüfung]
+    Parser --> State[Originaltext und AST im RAM]
+    State --> Validate[Gebündelte Offlinevalidatoren]
+    State --> Refs[Nur ausgewählte Dokumente und Anker]
+    State --> UI[Textdarstellung und Formulare]
+    UI --> Change[Atomare Arbeitskopie / Undo / Redo]
+    Change --> Review[Aktuelle Prüfung und Differenz]
+    Review --> Export[Bewusster Blob-Download als neue Datei]
+    BuildInput[Quellcode / Lockfile / NIST-Schemas] --> Build[Vertrauenswürdiger Buildrechner]
+    Build --> Release[HTML / Lizenzen / SBOM / Hashes / Provenance]
+    Release --> Distribution[Kontrollierter Verteilweg]
+    Distribution --> Browser[Vertrauenswürdiger Browser und OS]
+    Browser --> Select

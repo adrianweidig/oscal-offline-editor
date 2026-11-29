@@ -1,0 +1,70 @@
+{
+  "plan-of-action-and-milestones": {
+    "uuid": "70000000-0000-4000-8000-000000000039",
+    "metadata": {
+      "title": "Maßnahmen – Musterverbund",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "last-modified": "2026-09-06T10:00:00Z",
+      "parties": [
+        {
+          "uuid": "70000000-0000-4000-8000-000000000040",
+          "type": "organization",
+          "name": "Fiktiver Musterverbund"
+        }
+      ]
+    },
+    "import-ssp": {
+      "href": "04-sicherheitskonzept.json"
+    },
+    "poam-items": [
+      {
+        "uuid": "70000000-0000-4000-8000-000000000041",
+        "title": "Wiederherstellung nachweisen",
+        "description": "Fiktiver Informationsverbund mit Verwaltung und IT-Betrieb. Ausschließlich Übungsdaten.",
+        "related-risks": [
+          {
+            "risk-uuid": "70000000-0000-4000-8000-000000000038"
+          }
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "uuid": "70000000-0000-4000-8000-000000000038",
+        "title": "Wiederherstellung nicht nachgewiesen",
+        "description": "Rücksicherung wurde nicht getestet.",
+        "statement": "Im Störungsfall könnte die Wiederherstellung scheitern.",
+        "status": "open",
+        "deadline": "2026-12-31T23:59:59Z",
+        "links": [
+          {
+            "href": "06-pruefergebnisse.json#70000000-0000-4000-8000-000000000038",
+            "rel": "source"
+          }
+        ],
+        "remediations": [
+          {
+            "uuid": "70000000-0000-4000-8000-000000000042",
+            "lifecycle": "planned",
+            "title": "Wiederherstellungstest",
+            "description": "Rücksicherung durchführen und Ergebnis dokumentieren.",
+            "tasks": [
+              {
+                "uuid": "70000000-0000-4000-8000-000000000043",
+                "type": "milestone",
+                "title": "Testbericht abnehmen",
+                "description": "ISB und IT-Betrieb prüfen den Testbericht.",
+                "timing": {
+                  "on-date": {
+                    "date": "2026-12-15T09:00:00Z"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

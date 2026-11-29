@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__SCRIPT_HASH__'; style-src 'sha256-__STYLE_HASH__'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>OSCAL Editor</title>
+  <style>/* APP_STYLE */</style>
+</head>
+<body>
+  <a class="skip" href="#content">Zum Dokumentinhalt</a>
+  <header class="app-header">
+    <div class="brand"><h1>OSCAL <em>Editor</em></h1></div><span id="active-file" class="active-file" hidden></span>
+    <div class="header-actions">
+      <button id="open" type="button">Öffnen</button><button id="new" class="primary" type="button">Neu</button>
+      <button id="help" class="quiet" type="button">Hilfe</button>
+      <div class="theme-control"><label for="theme">Darstellung</label><select id="theme"><option value="system">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
+    </div>
+    <input id="files" type="file" accept=".json,.zip,application/json,application/zip" multiple hidden>
+    <input id="attachment-file" type="file" hidden>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Dokumentnavigation">
+      <div class="section-heading"><h2>Dokumente</h2><span id="workspace-count" class="count">0</span></div>
+      <div id="documents" class="documents"></div>
+      <section id="structure-nav" hidden>
+        <div class="section-heading"><h2>Struktur</h2><button id="root" class="quiet" type="button">Wurzel</button></div>
+        <label class="sr-only" for="search">Feld oder Inhalt suchen</label><input id="search" type="search" autocomplete="off" placeholder="Feld oder Inhalt suchen">
+        <label class="sr-only" for="filter">Bereich filtern</label><select id="filter"><option value="all">Alle Bereiche</option><option value="metadata">Metadaten</option><option value="controls">Anforderungen</option><option value="props">Eigenschaften</option><option value="parts">Fachliche Texte</option><option value="back-matter">Nachweise und Quellen</option><option value="components">Komponenten</option><option value="links">Verweise</option></select>
+        <p id="tree-count" class="subtle">Noch keine Struktur</p><nav id="tree" aria-label="JSON-Felder"></nav>
+        <div class="pager"><button id="tree-prev" type="button" disabled>Zurück</button><button id="tree-next" type="button" disabled>Weiter</button></div>
+      </section>
+      <div class="sidebar-bottom"><button id="package" type="button" disabled>Dateipaket exportieren</button><p>Zusammengehörige JSON-Dateien als ZIP.</p></div>
+    </aside>
+    <main class="main">
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <div id="document-bar" class="docbar">
+      <div id="document-heading" class="document-header"><p id="mode" class="eyebrow"></p><h2 id="doc-title">Willkommen</h2><span id="dirty" class="badge"></span></div>
+      <div id="document-actions" class="toolbar" aria-label="Dokumentaktionen"><button id="edit-mode" type="button" disabled>Bearbeitung erlauben</button><button id="undo" class="btn-icon" type="button" aria-label="Rückgängig" title="Rückgängig" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h11a5 5 0 0 1 0 10H8"/><path d="M7 6l-4 4 4 4"/></svg></button><button id="redo" class="btn-icon" type="button" aria-label="Wiederholen" title="Wiederholen" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10H10a5 5 0 0 0 0 10h6"/><path d="M17 6l4 4-4 4"/></svg></button><button id="close" type="button" disabled>Schließen</button><span class="toolbar-spacer"></span><button id="validate" type="button" disabled>Prüfen</button><button id="export" class="primary" type="button" disabled>Exportieren</button></div>
+      </div>
+      <div id="view-tabs" class="tabs document-views" aria-label="Dokumentansichten"><button id="tab-workbench" type="button" aria-pressed="true">Arbeitsbereich</button><button id="tab-form" type="button" aria-pressed="false">Metadaten</button><button id="tab-table" type="button" aria-pressed="false">Dokumenttabelle</button><button id="tab-structure" type="button" aria-pressed="false">Struktur</button><button id="tab-raw" type="button" aria-pressed="false">JSON</button><button id="tab-diff" type="button" aria-pressed="false">Änderungen</button></div>
+      <p id="location" class="location" tabindex="-1" hidden>/</p>
+      <div id="content" class="content" tabindex="-1"></div>
+      <section id="review" class="review" aria-label="Prüfergebnis" hidden>
+        <h2>Dokument prüfen</h2><p>Geprüft werden die Datenstruktur, UUIDs und Verweise. Fachliche Inhalte und Nachweise beurteilt Ihre Organisation.</p>
+        <label for="severity">Meldungen anzeigen</label><select id="severity"><option value="all">Alle Schweregrade</option><option value="error">Fehler</option><option value="warning">Warnungen</option><option value="info">Hinweise</option></select>
+        <div id="issues" class="issues"></div>
+      </section>
+    </main>
+  </div>
+  <footer class="statusbar" aria-label="Dokumentstatus">
+    <p id="doc-meta"></p><span id="status-mode"></span><p id="validation-summary" class="validation-status"></p><span id="status-workspace"></span><span class="status-version">OSCAL Editor __APP_VERSION__</span>
+  </footer>
+  <noscript>JavaScript ist für den Editor erforderlich. Verwenden Sie einen freigegebenen Browser mit aktiviertem JavaScript.</noscript>
+  <script>/* APP_SCRIPT */</script>
+</body>
+</html>

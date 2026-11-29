@@ -1,0 +1,115 @@
+import {test,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {conceptFixture} from '../concept-fixture.mjs';
+import {DocumentState,validateSchema,openDataPackage,buildConcept} from '../../build/core.mjs';
+const entry=pathToFileURL(path.resolve('dist/index.html')).href;
+async function load(page){const {docs}=conceptFixture();await page.goto(entry);await page.locator('#files').setInputFiles(docs.map(d=>({name:d.name,mimeType:'application/json',buffer:Buffer.from(d.current.text)})));return docs;}
+const nav=(page,name)=>page.getByRole('navigation',{name:'Arbeitsbereiche'}).getByRole('button',{name,exact:true});
+const inspector=page=>page.getByRole('complementary',{name:'Bearbeitungsformular'});
+test('connected concept: direct assessment, graph, chart, attachment and auditor package without a network',async({page,context,browserName})=>{
+  const requests=[],errors=[];context.on('request',r=>{if(/^(https?|wss?):/.test(r.url()))requests.push(r.url());});page.on('pageerror',e=>errors.push(e.message));await context.setOffline(true);
+  await load(page);await expect(page.locator('[data-stat=total]')).toContainText('5');await expect(page.locator('[data-stat=rate]')).toContainText('25');
+  await expect(page.locator('.overview-dashboard')).toBeVisible();await expect(page.locator('#structure-nav')).toBeVisible();await expect(page.locator('.overview-document-row')).toHaveCount(8);
+  await fs.mkdir('output/playwright',{recursive:true});await page.screenshot({path:'output/playwright/'+browserName+'-overview.png',fullPage:true});
+  await page.locator('#edit-mode').click();await nav(page,'Anforderungen').click();
+  await page.locator('.requirements-table').getByRole('button',{name:'ORG-2',exact:true}).click();
+  await expect(inspector(page).getByRole('radio',{name:'Teilweise erfüllt',exact:true})).toBeChecked();
+  await inspector(page).getByRole('radio',{name:'Erfüllt',exact:true}).check();
+  await inspector(page).getByLabel('Begründung der Gesamtbewertung',{exact:true}).fill('Alle Systeme sind jetzt nachweislich geprüft.');
+  await inspector(page).getByRole('button',{name:'Änderungen übernehmen',exact:true}).click();
+  await expect(inspector(page).getByRole('radio',{name:'Erfüllt',exact:true})).toBeChecked();
+  await inspector(page).getByRole('button',{name:'Schließen',exact:true}).click();
+  await page.locator('.requirements-table').getByLabel('ORG-3 Gesamtstatus',{exact:true}).selectOption('partial');
+  await expect(inspector(page).getByRole('radio',{name:'Teilweise erfüllt',exact:true})).toBeChecked();
+  await inspector(page).getByLabel('Begründung der Gesamtbewertung',{exact:true}).fill('Erster Test abgeschlossen; Restprüfung offen.');
+  await inspector(page).getByRole('button',{name:'Änderungen übernehmen',exact:true}).click();
+  await inspector(page).getByRole('button',{name:'Schließen',exact:true}).click();
+  await page.getByRole('button',{name:'Auswertung',exact:true}).click();
+  await expect(page.locator('.chart-summary')).toContainText('50 %');
+  await page.getByRole('button',{name:'Organisation · Erfüllt: 2',exact:true}).click();
+  await expect(page.locator('.requirements-table tbody tr')).toHaveCount(2);
+  await page.getByRole('button',{name:'Graph',exact:true}).click();await expect(page.locator('.graph-figure svg')).toBeVisible();
+  await page.getByRole('button',{name:'ORG-1 · Verantwortung festlegen',exact:true}).click();await expect(inspector(page).getByRole('heading',{level:3})).toContainText('ORG-1');
+  await inspector(page).getByRole('button',{name:'Schließen',exact:true}).click();
+  await nav(page,'Nachweise').click();await page.getByRole('button',{name:'Betriebsnachweis – Übung',exact:true}).click();
+  await inspector(page).getByRole('button',{name:'Anlage auswählen',exact:true}).click();
+  await page.locator('#attachment-file').setInputFiles({name:'Prüfung.txt',mimeType:'text/plain',buffer:Buffer.from('Fiktiver Übungsnachweis – äöü')});
+  await expect(inspector(page).getByRole('button',{name:'Prüfung.txt · Anlage herunterladen',exact:true})).toBeVisible();
+  for(const theme of ['light','dark']){
+    await page.locator('#theme').selectOption(theme);
+    const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(result.violations).toEqual([]);
+    await fs.mkdir('output/playwright',{recursive:true});await page.screenshot({path:'output/playwright/'+browserName+'-concept-'+theme+'.png',fullPage:true});
+  }
+  await page.locator('#package').click();if(await page.locator('.export-approval').isVisible())await page.locator('.export-approval input').check();
+  const [zip]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'ZIP herunterladen',exact:true}).click()]);
+  const data=await fs.readFile(await zip.path()), reopened=await openDataPackage(data);expect(reopened.documents).toHaveLength(8);expect(reopened.attachments).toHaveLength(1);
+  const documents=reopened.documents.map(d=>new DocumentState(d.name,d.text));for(const doc of documents)expect(validateSchema(doc.current)).toEqual([]);
+  const concept=buildConcept(documents.find(d=>d.identity.model==='system-security-plan'),documents);expect(concept.requirements.filter(r=>r.status==='fulfilled')).toHaveLength(2);
+  const fresh=await context.newPage();await fresh.goto(entry);await fresh.locator('#files').setInputFiles({name:'test.zip',mimeType:'application/zip',buffer:data});await expect(fresh.locator('[data-stat=rate]')).toContainText('50');await fresh.close();
+  expect(requests).toEqual([]);expect(errors).toEqual([]);
+});
+test('standalone report is rendered and printable; narrow inspector retains selection and filters',async({page,context,browserName})=>{
+  await context.setOffline(true);await load(page);await nav(page,'Anforderungen').click();await page.getByLabel('Anforderungen durchsuchen',{exact:true}).fill('Berechtigungen');
+  await expect(page.locator('.requirements-table tbody tr')).toHaveCount(1);
+  await page.setViewportSize({width:820,height:900});await page.locator('.requirements-table').getByRole('button',{name:'ORG-2',exact:true}).click();
+  await expect(inspector(page)).toBeVisible();await expect(page.locator('.workbench-primary')).toBeHidden();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await inspector(page).getByRole('button',{name:'Schließen',exact:true}).click();await expect(page.getByLabel('Anforderungen durchsuchen',{exact:true})).toHaveValue('Berechtigungen');
+  await page.getByRole('button',{name:'Bericht erstellen',exact:true}).click();
+  const [report]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'HTML-Bericht herunterladen',exact:true}).click()]);
+  const reportPath=path.resolve('output/playwright/'+browserName+'-auditorenbericht.html');await fs.mkdir(path.dirname(reportPath),{recursive:true});await report.saveAs(reportPath);
+  const reportPage=await context.newPage();await reportPage.setViewportSize({width:1280,height:1000});await reportPage.goto(pathToFileURL(reportPath).href);
+  await expect(reportPage.locator('body')).toContainText('ORG-5');await expect(reportPage.locator('body')).toContainText('Nicht bewertet');
+  await expect(reportPage.locator('script')).toHaveCount(0);await reportPage.screenshot({path:'output/playwright/'+browserName+'-report.png',fullPage:true});
+  if(browserName==='chromium')await reportPage.pdf({path:'output/playwright/auditorenbericht.pdf',format:'A4',printBackground:true});
+  await reportPage.close();
+});
+test('guided profile, SSP, assessment plan/results and POAM creation stays in native forms',async({page,context})=>{
+  await context.setOffline(true);const docs=await load(page);
+  for(const [kind,section,label]of [['profile','Anforderungen','Profil erstellen'],['system-security-plan','Überblick','Sicherheitskonzept erstellen'],['assessment-plan','Prüfungen','Prüfplan erstellen'],['assessment-results','Prüfungen','Prüfergebnisse erstellen'],['plan-of-action-and-milestones','Risiken & Maßnahmen','Maßnahmenplan erstellen']]){
+    await page.locator('#tab-workbench').click();await nav(page,section).click();
+    await page.getByRole('button',{name:label,exact:true}).click();
+    await page.getByLabel('Dokumenttitel',{exact:true}).fill('Geführt '+kind);await page.getByLabel('Organisation',{exact:true}).fill('Fiktive Verwaltung');
+    await page.getByLabel('Dateiname',{exact:true}).fill('neu-'+kind+'.json');
+    await page.getByRole('button',{name:'Weiter',exact:true}).click();
+    await page.getByLabel(kind==='system-security-plan'?'Name des Informationsverbunds':'Titel',{exact:true}).fill('Fiktiver Verbund Süd');
+    await page.getByLabel('Geltungsbereich und Beschreibung',{exact:true}).fill('Fiktive Dokumentation für die Abnahme der Editorfunktionen.');
+    await page.getByRole('button',{name:'Weiter',exact:true}).click();
+    await expect(page.locator('.wizard-form .native-fields').first()).toBeVisible();
+    await page.getByRole('button',{name:'Weiter',exact:true}).click();await expect(page.locator('.wizard-form .form-error').first()).toBeEmpty();await page.getByRole('button',{name:'Erstellen',exact:true}).click();
+    await expect(page.locator('#doc-meta')).toContainText('neu-'+kind+'.json');
+    await page.locator('#export').click();if(await page.locator('#export-confirm').count())await page.locator('#export-confirm').check();
+    const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Als neue JSON-Datei herunterladen',exact:true}).click()]);
+    const text=await fs.readFile(await download.path(),'utf8');expect(validateSchema(new DocumentState(download.suggestedFilename(),text).current)).toEqual([]);
+    await page.locator('#documents .document').filter({hasText:docs.find(d=>d.identity.model==='system-security-plan').name}).click();
+  }
+});
+test('profile selection, assessment finding and risk treatment use direct context actions',async({page})=>{
+  await load(page);await nav(page,'Anforderungen').click();
+  await page.locator('.requirements-table').getByRole('button',{name:'ORG-1',exact:true}).click();
+  await inspector(page).getByRole('button',{name:'Prüfbefund dokumentieren',exact:true}).click();
+  await inspector(page).getByRole('button',{name:'Bearbeitung erlauben',exact:true}).click();
+  await inspector(page).getByLabel('Beschreibung',{exact:true}).fill('Die direkte Kontextprüfung wurde abgeschlossen.');
+  await inspector(page).getByLabel('Zustand',{exact:true}).selectOption('satisfied');
+  await inspector(page).locator('form button[type=submit]').click();
+  await expect(inspector(page).getByLabel('Beschreibung',{exact:true})).toHaveValue('Die direkte Kontextprüfung wurde abgeschlossen.');
+  await nav(page,'Risiken & Maßnahmen').click();
+  await page.getByRole('button',{name:'Wiederherstellung nicht nachgewiesen',exact:true}).first().click();
+  const treatment=inspector(page).locator('details').filter({has:page.locator('summary',{hasText:'Maßnahme aus diesem Risiko planen'})});
+  await treatment.locator('summary').click();await treatment.getByRole('button',{name:'Bearbeitung des Maßnahmenplans erlauben',exact:true}).click();
+  await treatment.getByLabel('Maßnahmentitel',{exact:true}).fill('Rücksicherung nachweisen');await treatment.getByLabel('Maßnahmenbeschreibung',{exact:true}).fill('Daten wiederherstellen und protokollieren.');
+  await treatment.getByLabel('Fällig am',{exact:true}).fill('2026-12-20');await treatment.getByRole('button',{name:'Maßnahme übernehmen',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Rücksicherung nachweisen',exact:true}).first()).toBeVisible();
+  await nav(page,'Anforderungen').click();await page.getByRole('button',{name:'Profile & Mappings',exact:true}).click();
+  await page.getByRole('button',{name:'Geltende Anforderungen · 02-profil.json',exact:true}).click();
+  await inspector(page).getByRole('button',{name:'Bearbeitung erlauben',exact:true}).click();
+  await inspector(page).getByRole('checkbox',{name:'ORG-5 · Externe Dienste steuern',exact:true}).uncheck();
+  await inspector(page).getByRole('button',{name:'Auswahl übernehmen',exact:true}).click();
+  await inspector(page).getByRole('button',{name:'Schließen',exact:true}).click();await page.getByRole('button',{name:'Anforderungen anzeigen',exact:true}).click();
+  await expect(page.locator('.requirements-table tbody tr')).toHaveCount(4);
+  // Excluded implementations remain in the SSP and produce an explicit semantic warning.
+  await nav(page,'Überblick').click();await expect(page.locator('.concept-overview .notice').filter({hasText:'ORG-5'})).toHaveCount(1);
+});

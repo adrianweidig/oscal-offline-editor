@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+*.png binary
+*.zip binary
+# Upstream schema and license hashes bind the exact downloaded bytes.
+schemas/*/*.json -text -whitespace
+licenses/** -text -whitespace
+scripts/schemas/*.schema.json -text -whitespace
