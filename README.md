@@ -8,6 +8,8 @@ Risiken und Nachweise im gemeinsamen Sicherheitskonzept.
 Die Anwendung läuft aus einer einzigen HTML-Datei über `file://`, vollständig
 ohne Server oder Laufzeitinstallation. Versionierung und Freigaben bleiben im DMS oder Git.
 
+**English** · Single-file desktop browser editor for OSCAL JSON with a German interface. Files stay local. The support matrix and limitations describe validation coverage and export behaviour. [llms.txt](llms.txt)
+
 [Release 0.4.0 herunterladen](https://github.com/adrianweidig/oscal-offline-editor/releases/tag/v0.4.0) ·
 [English quick start](docs/quick-start.en.md) · [MIT-Lizenz](LICENSE)
 

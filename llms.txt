@@ -1,0 +1,21 @@
+# OSCAL Offline Editor
+
+> Offline OSCAL JSON editor and viewer for all eight OSCAL 1.2.3 models. German browser UI, local validation and revision exports in one HTML file, without a backend.
+
+Single-file desktop browser editor for OSCAL JSON with a German interface. Files stay local. The support matrix and limitations describe validation coverage and export behaviour.
+
+## Start here
+
+- [Repository overview](https://raw.githubusercontent.com/adrianweidig/oscal-offline-editor/main/README.md)
+- [English quick start](https://raw.githubusercontent.com/adrianweidig/oscal-offline-editor/main/docs/quick-start.en.md)
+- [Deutscher Schnellstart](https://raw.githubusercontent.com/adrianweidig/oscal-offline-editor/main/docs/quick-start.md)
+- [Supported models and operations](https://raw.githubusercontent.com/adrianweidig/oscal-offline-editor/main/docs/oscal-support.md)
+- [Security concept workflow](https://raw.githubusercontent.com/adrianweidig/oscal-offline-editor/main/docs/concept-workflow.md)
+- [Known limitations](https://raw.githubusercontent.com/adrianweidig/oscal-offline-editor/main/docs/known-limitations.md)
+- [Local data handling](https://raw.githubusercontent.com/adrianweidig/oscal-offline-editor/main/docs/privacy.md)
+- [Verification notes](https://raw.githubusercontent.com/adrianweidig/oscal-offline-editor/main/docs/verification.md)
+
+## Project references
+
+- [Security policy](https://raw.githubusercontent.com/adrianweidig/oscal-offline-editor/main/SECURITY.md)
+- [Licence](https://raw.githubusercontent.com/adrianweidig/oscal-offline-editor/main/LICENSE)
